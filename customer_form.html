@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer details</title>
+<style>
+  :root { --bg:#eef3f1; --card:#fff; --text:#17302b; --line:#a9bdb7; --accent:#0f6b5c; --on:#fff; color-scheme: light; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#10201d; --card:#172c28; --text:#e6f1ee; --line:#46655e; --accent:#6fd3bd; --on:#10201d; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px 16px; background:var(--bg); color:var(--text); font-family:system-ui, sans-serif; }
+  form { max-width:560px; margin:auto; background:var(--card); padding:24px; border-radius:8px; }
+  h1 { margin-top:0; font-size:1.5rem; }
+  fieldset { border:0; border-top:2px solid var(--line); margin:20px 0 0; padding:8px 0 0; }
+  legend { font-weight:700; padding-right:8px; }
+  label { display:block; margin-top:12px; }
+  input, select, textarea { width:100%; margin-top:4px; padding:10px; font:inherit; color:inherit; background:transparent; border:1px solid var(--line); border-radius:4px; }
+  select option { background:var(--card); }
+  button { margin-top:20px; width:100%; padding:12px; font:inherit; font-weight:700; background:var(--accent); color:var(--on); border:0; border-radius:4px; cursor:pointer; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  #message { min-height:1.5em; font-weight:700; }
+</style>
+</head>
+<body>
+<form id="customerForm">
+  <h1>Customer details</h1>
+
+  <fieldset>
+    <legend>Contact</legend>
+    <label>Full name <input type="text" name="fullName" autocomplete="name" required></label>
+    <label>Email <input type="email" name="email" autocomplete="email" required></label>
+    <label>Mobile number (10 digits) <input type="tel" name="phone" pattern="[0-9]{10}" maxlength="10" autocomplete="tel-national" required></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Shipping address</legend>
+    <label>Address <textarea name="address" rows="3" autocomplete="street-address" required></textarea></label>
+    <label>City <input type="text" name="city" autocomplete="address-level2" required></label>
+    <label>State <input type="text" name="state" autocomplete="address-level1" required></label>
+    <label>PIN code <input type="text" name="pincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code" required></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Order</legend>
+    <label>Product name <input type="text" name="product" required></label>
+    <label>Quantity <input type="number" name="quantity" min="1" value="1" required></label>
+    <label>Payment method
+      <select name="payment" required>
+        <option value="">Choose one</option>
+        <option>UPI</option>
+        <option>Credit or debit card</option>
+        <option>Cash on delivery</option>
+      </select>
+    </label>
+  </fieldset>
+
+  <button type="submit">Save details</button>
+  <p id="message" role="status"></p>
+</form>
+
+<script>
+  const form = document.getElementById('customerForm');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    console.log(data);
+    document.getElementById('message').textContent = 'Details saved for ' + data.fullName + '.';
+    form.reset();
+  });
+</script>
+</body>
+</html>
